@@ -294,8 +294,10 @@ docker-compose restart
       - max服务以claude-max开头，后面参数可自行填写，例如claude-max-xxx
     - grok-share-server服务：
       - 免费服务以grok-free开头，后面参数可自行填写，例如grok-free-xxx
-      - Heavy服务grok-heavy开头，后面参数可自行填写，例如grok-heavy-xxx
-      - SuperGrok服务以grok-superGrok开头，后面参数可自行填写，例如grok-superGrok-xxx
+      - plus服务以grok-plus开头，后面参数可自行填写，例如grok-plus-xxx
+      - premium服务以grok-premium开头，后面参数可自行填写，例如grok-premium-xxx
+      - super服务以grok-super开头，后面参数可自行填写，例如grok-super-xxx
+      - ultra服务以grok-ultra开头，后面参数可自行填写，例如grok-ultra-xxx
   - 充值卡：子应用中可以兑换余额的充值卡设置
   ![alt text](image-15.png)
 - 工作台-订单管理
