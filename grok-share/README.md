@@ -239,11 +239,13 @@ docker-compose restart
 ### access_token数据结构和签名规则
 - access_token数据结构
   - 保证access_token签名前和验签解析后数据为下面列出的json格式
-  - products数组为账号可访问的grok服务，以grok-开头，二级以free、superGrok、heavy拼接，也可定义三级，三级可按照自己使用场景自行定义，例如可自定义成grok-free-test，也可不定义三级
+  - products数组为账号可访问的grok服务，以grok-开头，二级以free、plus、premium、super、ultra拼接，也可定义三级，三级可按照自己使用场景自行定义，例如可自定义成grok-free-test，也可不定义三级
     - grok-free：grok免费号服务
-    - grok-superGrok：grok的superGrok账号服务
-    - grok-heavy：grok的heavy账号服务
-  - 访问服务权限等级：heavy>superGrok>free，即拥有superGrok服务的账号也可访问free车辆，拥有heavy服务的账号也可访问superGrok和free的车辆
+    - grok-plus：grok的Plus账号服务
+    - grok-premium：grok的Premium账号服务
+    - grok-super： grok的Super账号服务
+    - grok-ultra： grok的Ultra账号服务
+  - 访问服务权限等级：ultra>super>premium>plus>free，即拥有ultra服务的账号可访问所有车辆，依次类推
 
 ```json
 {
