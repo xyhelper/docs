@@ -18,10 +18,10 @@
 ### 手动部署
 
 - 访问官网：项目安装包地址
-  ![alt text](image.png)
+  ![alt text](image.webp)
 
 - 选择适合的系统的安装包以及版本（建议选择最新版本），例如：authorizer-1.4.4-linux-amd64.tar.gz
-  ![alt text](image-1.png)
+  ![alt text](image-1.webp)
 
 - 将下载的安装包，例如（authorizer-1.4.4-linux-amd64.tar.gz）上传到服务器
 
@@ -69,15 +69,15 @@ PORT=80
 ## 使用
 
 - 项目启动之后，访问你的部署地址，例如：https://yourdomain ,出现登录页面
-  ![alt text](image-2.png)
+  ![alt text](image-2.webp)
 - 登录项目，使用.env中配置的密码
-  ![alt text](image-3.png)
+  ![alt text](image-3.webp)
 - 登录成功之后，选择左侧Environment目录的OAuth Config菜单，可获取Authorizer Config配置，Client ID以及Client Secret
 - 如果需要社交媒体登录，则去相应的社交媒体获取Client ID和Secret填写到 OAuth Config菜单中的Social Media Logins，社交媒体各自获取过程不在详细介绍
 - 邮箱配置，选择左侧菜单Environment中的Email Configurations配置邮箱的SMTP服务，填写SMTP Host、SMTP Port、SMTP Username、SMTP Password、From Email参数并保存
-  ![alt text](image-4.png)
+  ![alt text](image-4.webp)
 - 选择左侧菜单Environment中的Features进行登录配置，根据需要选择配置，注意可关闭Mobile Basic Authentication，目前不支持手机号验证身份
-  ![alt text](image-5.png)
+  ![alt text](image-5.webp)
 - 选择Magic Login Link开启，则启用邮箱链接登录，无需输入密码
 - 选择合适的登录验证方式，点击下面的"Save",保存配置
 - 将Client ID、Client Secret、authorizer部署地址设置到ucenter的配置文件中，则ucenter可使用authorizer登录

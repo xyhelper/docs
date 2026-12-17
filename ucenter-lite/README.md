@@ -100,16 +100,16 @@ docker-compose restart
 ### 后台管理
 - 登录
   - xyhelper-ucenter-lite部署成功之后，访问：http://yourdomain/xyhelper, 访问后端管理地址，初始账号密码：admin/123456
-  ![alt text](image.png)
+  ![alt text](image.webp)
 - 工作台-账号管理
   - 账号管理
-  ![alt text](image-1.png)
+  ![alt text](image-1.webp)
   - 属性说明
     - 名称：用户昵称
     - Token：用户登录token，保证唯一，ucenter-lite与share服务部署后，进去share选车页面，选择车辆,点击访问
-      ![alt text](image-2.png)
+      ![alt text](image-2.webp)
     - 页面会跳转到ucenter-lite登录页面，输入该Token即可登录
-      ![alt text](image-3.png)
+      ![alt text](image-3.webp)
     - 权限：根据用户服务填写权限，多个权限用英文逗号隔开，权限符合share的权限赋值标准
       - claude-share-server服务：
         - 免费服务以claude-free开头，后面参数可自行填写，例如claude-free-xxx
@@ -121,6 +121,6 @@ docker-compose restart
         - premium服务以grok-premium开头，后面参数可自行填写，例如grok-premium-xxx
         - super服务以grok-super开头，后面参数可自行填写，例如grok-super-xxx
         - ultra服务以grok-ultra开头，后面参数可自行填写，例如grok-ultra-xxx
-    ![alt text](image-4.png)
+    ![alt text](image-4.webp)
     - 邮箱：根据环境变量配置的邮箱后缀和token自动生成，邮箱在share跨车会话时使用，很重要，保证token唯一
     - 过期时间：账号过期时间

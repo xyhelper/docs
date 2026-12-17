@@ -1,6 +1,6 @@
 # ChatGPT-Share服务
 
-- 本文档仅介绍 ChatGPT-Share 与授权服务的对接方法，完整文档请访问：https://chatgpt-share-server-aug.pages.dev/
+- 本文档主要介绍 ChatGPT-Share 与授权服务的对接方法。部署、账号、管理和运维请参考 [Share-Server](/share-server/)，用户网页端与运行模式请参考 [Web-UI](/web-ui/)。
 
 ## 部署
 
@@ -86,7 +86,7 @@ bash <(./deploy.sh)
 ### 后台管理
 - 登录
   - ChatGPT-share-server部署成功之后，访问：http://yourdomain/xyhelper, 访问后端管理地址，初始账号密码：admin/123456
-   ![alt text](image.png)
+   ![alt text](image.webp)
 - 工作台-账号管理
   - 管理ChatGPT的session账号
 - 工作台-用户管理
@@ -97,7 +97,7 @@ bash <(./deploy.sh)
 ### 选车页面
 - ChatGPT-share-server部署成功之后，访问：http://yourdomain, 访问选车页面
 
-  ![alt text](image-1.png)
+  ![alt text](image-1.webp)
 
 ### 接口地址访问
 - 使用前提

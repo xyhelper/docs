@@ -7,6 +7,12 @@
   <meta name="description" content="Description">
   <meta name="viewport" content="width=device-width, initial-scale=1.0, minimum-scale=1.0">
   <link rel="stylesheet" href="/assets/vue.css">
+  <style>
+    .markdown-section img {
+      height: auto;
+      max-width: min(100%, 1100px);
+    }
+  </style>
 </head>
 <body>
   <div id="app"></div>
@@ -17,6 +23,15 @@
       coverpage: true,
       loadNavbar: true,
       onlyCover: true,
+      plugins: [
+        function (hook) {
+          hook.afterEach(function (html) {
+            return html
+              .replace(/<img(?![^>]*\bloading=)/gi, '<img loading="lazy"')
+              .replace(/<img(?![^>]*\bdecoding=)/gi, '<img decoding="async"');
+          });
+        }
+      ],
     }
   </script>
   <!-- Docsify v4 -->

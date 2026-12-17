@@ -7,7 +7,7 @@
 XYHELPER是一个集成多种服务的解决方案，旨在为用户提供便捷的工具和服务。通过模块化设计，用户可以根据需求选择和部署所需的组件。
 项目部署架构图如下：
 
-![XYHELPER架构图](../images/xyhelper-architecture.png)
+![XYHELPER架构图](../images/xyhelper-architecture.webp)
 
 ## 部署顺序
 1. 部署`SMTP-RELAY`服务，用于邮件发送。

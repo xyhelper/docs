@@ -123,7 +123,7 @@ bash <(./deploy.sh)
 ### 后台管理
 - 登录
   - ChatGPT-api-server部署成功之后，访问：http://yourdomain/xyhelper, 访问后端管理地址，初始账号密码：admin/123456
-   ![alt text](image.png)
+   ![alt text](image.webp)
 - 工作台-账号管理
   - 管理ChatGPT-api的session账号
 - 工作台-用户管理

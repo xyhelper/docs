@@ -9,5 +9,7 @@
     * [Claude-Share](/claude-share/)
     * [Grok-Share](/grok-share/)
     * [ChatGPT-Share](/chatgpt-share/)
+    * [Share-Server](/share-server/)
+    * [Web-UI](/web-ui/)
     * [ChatGPT-Api](/chatgpt-api/)
 * [联系我们](/contact)

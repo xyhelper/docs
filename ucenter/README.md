@@ -188,26 +188,26 @@ alipay_pay:
 
 - 访问官网：https://auth0.com 地址，注册并登录
 - 登录之后，在左侧菜单栏中找到Applications菜单,如下图：
-  ![alt text](image.png)
+  ![alt text](image.webp)
 - 点击"Create Application"按钮，创建应用，填写应用名称（根据具体应用自定义名称），选择"Native"应用，点击"Create"进行创建
-  ![alt text](image-1.png)
+  ![alt text](image-1.webp)
 - 选择"Setting"页签，可以看到该应用的基本信息，包括Domain、Client ID、Client Secret等
-  ![alt text](image-2.png)
+  ![alt text](image-2.webp)
 - 复制Domain、Client ID、Client Secret即上文docker-compose.yml配置文件中需要的AUTH_DOMAIN、AUTH_CLIENT_ID、AUTH_CLIENT_SECRET
 - 在"Setting"页签中下拉，找到Application URIs模块，设置Allowed Callback URLs和Allowed Logout URLs（不设置则无法加载登录页面）设置用户中心服务的回调地址，该服务有两个回调地址，https://yourdomain/api/v1/center/getToken, 和  https://yourdomain/oauth/callback， 把yourdomain换成用户中心部署的服务地址，两个地址用英文逗号隔开，填写到Allowed Callback URLs和Allowed Logout URLs中,然后保存
-  ![alt text](image-4.png)
+  ![alt text](image-4.webp)
 - 在"Connections"页签中，选择开启允许使用的社交登录方式
-  ![alt text](image-5.png)
+  ![alt text](image-5.webp)
 - 如果仅使用auth0的社交登录方式，则以上设置完成即可，如需其他功能，请查看auth0的官方文档
 
 ### authorizer平台配置
 
 - 访问官网：https://authorizer.dev 地址
-  ![alt text](image-6.png)
+  ![alt text](image-6.webp)
 - 选择上方：Docs，跳转到文档页面，选择Getting Started，下拉到部署部分
-  ![alt text](image-7.png)
+  ![alt text](image-7.webp)
 - 点击release page，页面跳转到github的安装包下载页面，选择合适的安装包，上传到服务器
-  ![alt text](image-8.png)
+  ![alt text](image-8.webp)
 - 解压安装包，例如这里下载的authorizer-1.4.4-linux-amd64.tar.gz
   解压命令：tar -zxf AUTHORIZER_VERSION -c authorizer
   进入到解压文件夹：cd authorizer
@@ -229,9 +229,9 @@ PORT=80
 - 项目部署要使用域名，访问管理端时，一定要用域名访问，否则获取不到ClientID
 - 启动项目命令：./build/server
 - 项目启动之后，访问你的部署地址，例如：https://yourdomain ,出现登录页面
-  ![alt text](image-9.png)
+  ![alt text](image-9.webp)
 - 登录项目，使用.env中配置的密码
-  ![alt text](image-10.png)
+  ![alt text](image-10.webp)
 - 登录成功之后，选择左侧Environment目录的OAuth Config菜单，Authorizer Config配置说明
   - Client ID即上文docker-compose.yml配置文件中需要的AUTH_CLIENT_ID
   - Client Secret即上文docker-compose.yml配置文件中需要的AUTH_CLIENT_SECRET
@@ -239,9 +239,9 @@ PORT=80
   - Authorizer Config 配置中Default Response Type选择code，Default Response Mode选择query
 - 如果需要社交媒体登录，则去相应的社交媒体获取Client ID和Secret填写到 OAuth Config菜单中的Social Media Logins，社交媒体各自获取过程不在详细介绍
 - 邮箱配置，选择左侧菜单Environment中的Email Configurations配置邮箱的SMTP服务，填写SMTP Host、SMTP Port、SMTP Username、SMTP Password、From Email参数并保存
-  ![alt text](image-11.png)
+  ![alt text](image-11.webp)
 - 选择左侧菜单Environment中的Features进行登录配置，根据需要选择配置，注意可关闭Mobile Basic Authentication，目前不支持手机号验证身份
-  ![alt text](image-12.png)
+  ![alt text](image-12.webp)
 - 选择Magic Login Link开启，则启用邮箱链接登录，无需输入密码
 - 选择合适的登录验证方式，点击下面的"Save",保存配置
 - 按照上文描述将Client ID、Client Secret、authorizer部署地址设置到ucenter的配置文件中，则ucenter可使用authorizer登录
@@ -274,7 +274,7 @@ docker-compose restart
 
 - 登录
   - ucenter部署成功之后，访问：http://yourdomain/xyhelper, 访问后端管理地址，初始账号密码：admin/123456
-    ![alt text](image-18.png)
+    ![alt text](image-18.webp)
 - 工作台-用户管理
   - 用户列表：通过ucenter用户中心注册登录的用户列表
   - 余额流水：通过ucenter用户中心注册登录的用户余额流水
@@ -282,11 +282,11 @@ docker-compose restart
 - 工作台-应用管理
   - 应用列表：对接到ucenter用户中心的应用列表
   - 创建应用之后，从这里获取子应用的Client ID和Client Secret，在子应用对接ucenter时使用
-  ![alt text](image-13.png)
+  ![alt text](image-13.webp)
   - 例如，我们的claude-share-server和grok-share-server服务，都需要在这里创建子应用之后，获取到Client ID和Client Secret，在单独部署claude-share-server和grok-share-server服务使用，具体单独部署claude-share-server和grok-share-server服务步骤可参照各自服务部署步骤参数添加
 - 工作台-服务管理
   - 服务列表：子应用中可以购买的商品服务，包括付费服务和免费服务，需要在这里设置
-  ![alt text](image-14.png)
+  ![alt text](image-14.webp)
   - 服务编码配置规则：已经集成到ucenter的claude-share-server和grok-share-server的服务商品编码规则如下
     - claude-share-server服务：
       - 免费服务以claude-free开头，后面参数可自行填写，例如claude-free-xxx
@@ -299,7 +299,7 @@ docker-compose restart
       - super服务以grok-super开头，后面参数可自行填写，例如grok-super-xxx
       - ultra服务以grok-ultra开头，后面参数可自行填写，例如grok-ultra-xxx
   - 充值卡：子应用中可以兑换余额的充值卡设置
-  ![alt text](image-15.png)
+  ![alt text](image-15.webp)
 - 工作台-订单管理
   - 订单列表：子应用用户下单的订单列表
   - 支付方式：用户下单支付当时，支持：余额、微信、支付宝，请根据需要自行设置
@@ -309,14 +309,14 @@ docker-compose restart
 - 工作台-商户管理
   - 该功能为：管理通过易支付标准接口对接到ucenter用户中心的商户功能，可在商户列表创建支付商户和商户密钥，将支付功能通过标准易支付接口对接到ucenter
   - 商户列表：管理易支付对接商户
-  ![alt text](image-16.png)
+  ![alt text](image-16.webp)
   - 支付记录：易支付商户进行的支付记录
 
 ### 用户订购系统
 
 - ucenter部署成功之后，访问：http://yourdomain/xyucenter, 访问用户订购系统
 - 登录方式会根据ucenter配置的oauth登录方式进行登录，登录成功后如下
-  ![alt text](image-17.png)
+  ![alt text](image-17.webp)
 - 登录用户在该服务中自行订购服务，查看已订购的服务以及查看订单，账户余额等信息
 
 ## 第三方对接接口
@@ -401,12 +401,12 @@ docker-compose restart
     - 注意：sign_type和sign不参与参数签名加密，商户每次接收到回调时建议都进行验签，防止参数被篡改
   - 例如，开源项目New API（https://docs.newapi.pro）对接ucenter易支付配置
     - 在ucenter后台管理端创建商户，New API，获取到商户ID和商户密钥
-    ![alt text](image-19.png)
+    ![alt text](image-19.webp)
     - 登录New API项目，找到左侧菜单中系统设置，在系统设置中找到支付设置，
       - 易支付商户ID：上一步骤中在ucenter获取的商户ID
       - 易支付商户密钥：上一步骤中在ucenter获取的商户密钥
       - 支付地址：上文易支付对接接口中介绍的易支付支付接口地址，例如：https://yourdomain/easy/pay,
       - 回调地址：您服务器的部署地址，例如：https://yourdomain ，对于New API项目，他的notify_url是项目内部设置的，这里只填写您的服务器地址即可
       - 其他按照New API项目要求根据需要填写
-    ![alt text](image-20.png)
+    ![alt text](image-20.webp)
     - 保存设置之后，您部署的New API项目就可以通过易支付接口对接ucenter服务了
