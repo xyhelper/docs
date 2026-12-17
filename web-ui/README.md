@@ -1,8 +1,8 @@
 # Web-UI 用户网页端
 
-Web-UI 是 ChatGPT 共享服务的用户访问入口。它提供与 ChatGPT 网页一致的聊天界面，并把页面所需的接口、实时连接和文件请求统一转发到上游。在组合部署中，上游就是 [Share-Server](/share-server/)：Share-Server 负责账号池、用户、会话和管理后台，Web-UI 负责用户看到和操作的页面。
+Web-UI 是 ChatGPT 共享服务的用户访问入口。它提供与 ChatGPT 网页一致的聊天界面，并把页面所需的接口、实时连接和文件请求统一转发到上游。在组合部署中，上游就是 [ChatGPT-Share](/chatgpt-share/) 服务端（下文也称 Share-Server）：Share-Server 负责账号池、用户、会话和管理后台，Web-UI 负责用户看到和操作的页面。
 
-> 本文面向部署与运维人员。账号、用户、审核限流、管理后台等内容请参见 [Share-Server](/share-server/)。
+> 本文面向部署与运维人员。账号、用户、审核限流、管理后台等内容请参见 [ChatGPT-Share](/chatgpt-share/)。
 
 ## 功能特性
 
@@ -15,7 +15,7 @@ Web-UI 是 ChatGPT 共享服务的用户访问入口。它提供与 ChatGPT 网�
 - **健康检查**：提供独立的 `/healthz` 探活端点，不渲染页面、不请求上游、不依赖登录态。
 - **多实例友好**：多个 Web-UI 实例可以同时服务同一个 Share-Server。
 
-## 与 Share-Server 的关系
+## 与 ChatGPT-Share 的关系
 
 组合部署时，用户只访问 Web-UI，管理后台仍在 Share-Server：
 
@@ -41,7 +41,7 @@ Share-Server（容器内 8001 / 宿主机 8300）
 
 ## 部署前准备
 
-- 一台可运行 Docker 的服务器；组合部署的服务器要求见 [Share-Server](/share-server/)。
+- 一台可运行 Docker 的服务器；组合部署的服务器要求见 [ChatGPT-Share](/chatgpt-share/)。
 - 已安装 Docker 和 Docker Compose。
 - 一个可解析的域名以及 HTTPS 证书。
 - 组合部署需要先准备好 Share-Server、接入网关和账号池。
@@ -52,7 +52,7 @@ Share-Server（容器内 8001 / 宿主机 8300）
 
 ## 组合部署（推荐）
 
-使用 [Share-Server](/share-server/) 中介绍的一键安装或手动安装方式即可同时部署 Web-UI 和 Share-Server。组合部署中，Web-UI 的关键连接已经预先配置：
+使用 [ChatGPT-Share](/chatgpt-share/) 中介绍的一键安装或手动安装方式即可同时部署 Web-UI 和 Share-Server。组合部署中，Web-UI 的关键连接已经预先配置：
 
 ```yaml
 UPSTREAM_URL: "http://chatgpt-share-server:8001"
@@ -156,7 +156,7 @@ ghcr.io/xyhelper/chatgpt-web-ui:latest
 https://admin.example.com/xyhelper
 ```
 
-管理后台的账号、用户、会话和审核配置，请参考 [Share-Server](/share-server/)。
+管理后台的账号、用户、会话和审核配置，请参考 [ChatGPT-Share](/chatgpt-share/)。
 
 ## 运行模式
 
@@ -339,7 +339,7 @@ Web-UI 不需要备份数据库，也不需要在容器中保留文件。需要�
 - 挂载的 `config.yaml`（如果使用）
 - 你自定义的反向代理配置
 
-如果同时使用 Share-Server，请按照 [Share-Server](/share-server/) 的说明备份业务数据。
+如果同时使用 ChatGPT-Share，请按照 [ChatGPT-Share](/chatgpt-share/) 的说明备份业务数据。
 
 ### 多实例部署
 
@@ -402,6 +402,5 @@ docker compose logs -f chatgpt-web-ui
 
 ## 相关文档
 
-- [Share-Server](/share-server/)：账号池、用户授权、会话、管理后台与审核限流
-- [ChatGPT-Share](/chatgpt-share/)：自定义授权服务对接
+- [ChatGPT-Share](/chatgpt-share/)：账号池、用户授权、会话、管理后台与审核限流
 - [快速开始](/quick-start/)：组件关系与部署顺序
